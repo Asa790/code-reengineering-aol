@@ -1,20 +1,26 @@
 package com.binus.legacystore;
 
-public class Logger extends BaseNotifier {
+public class Logger {
 
     public static final int LEVEL_DEBUG = 0;
     public static final int LEVEL_INFO = 1;
     public static final int LEVEL_WARN = 2;
     public static final int LEVEL_ERROR = 3;
 
-    private String prefix;
+    private final String prefix;
+    private final BaseNotifier notifier;
 
     public Logger() {
-        this.prefix = "[LOG]";
+        this("[LOG]", new BaseNotifier());
     }
 
     public Logger(String prefix) {
+        this(prefix, new BaseNotifier());
+    }
+
+    public Logger(String prefix, BaseNotifier notifier) {
         this.prefix = prefix;
+        this.notifier = (notifier != null) ? notifier : new BaseNotifier();
     }
 
     public void log(String message) {
@@ -37,14 +43,13 @@ public class Logger extends BaseNotifier {
         logWithLevel(LEVEL_ERROR, message);
     }
 
-    @Override
     public void notifyRecipient(String recipient, String content) {
         log("Would have notified " + recipient + " with: " + content);
+        notifier.notifyRecipient(recipient, content);
     }
 
-    @Override
     public boolean sendThroughChannel(String channel, String message) {
         log(message);
-        return true;
+        return notifier.sendThroughChannel(channel, message);
     }
 }
