@@ -91,16 +91,16 @@ public class OrderManager {
         }
 
         double discount = 0;
-        if (customer.customerType == 1) {
+        if (customer.customerType == CustomerType.REGULAR) {
             discount = 0;
-        } else if (customer.customerType == 2) {
+        } else if (customer.customerType == CustomerType.MEMBER) {
             discount = subtotal * 0.05;
-        } else if (customer.customerType == 3) {
+        } else if (customer.customerType == CustomerType.VIP) {
             discount = subtotal * 0.10;
             if (subtotal > 1000000) {
                 discount = subtotal * 0.15;
             }
-        } else if (customer.customerType == 4) {
+        } else if (customer.customerType == CustomerType.CORPORATE) {
             discount = subtotal * 0.08;
             if (subtotal > 5000000) {
                 discount = subtotal * 0.12;
@@ -176,7 +176,7 @@ public class OrderManager {
         order.paymentType = paymentType;
         order.shippingMethod = shippingMethod;
         order.couponCode = couponCode;
-        order.status = "PAID";
+        order.status = OrderStatus.PAID;
         order.isGift = isGift;
         order.giftMessage = giftMessage;
 
@@ -226,7 +226,7 @@ public class OrderManager {
             logger.log("Order not found: " + orderId);
             return false;
         }
-        if (order.status.equals("SHIPPED") || order.status.equals("DELIVERED")) {
+        if (order.status == OrderStatus.SHIPPED || order.status == OrderStatus.DELIVERED) {
             logger.log("Cannot cancel order in status: " + order.status);
             return false;
         }
@@ -243,7 +243,7 @@ public class OrderManager {
             c.totalSpent -= order.total;
         }
 
-        order.status = "CANCELLED";
+        order.status = OrderStatus.CANCELLED;
         logger.log("Order cancelled: " + orderId);
         return true;
     }
@@ -251,11 +251,11 @@ public class OrderManager {
     public boolean shipOrder(int orderId, String trackingNumber) {
         Order order = findOrder(orderId);
         if (order == null) return false;
-        if (!order.status.equals("PAID")) {
+        if (order.status != OrderStatus.PAID) {
             logger.log("Order not in PAID status: " + orderId);
             return false;
         }
-        order.status = "SHIPPED";
+        order.status = OrderStatus.SHIPPED;
         order.trackingNumber = trackingNumber;
         order.shippedDate = new java.util.Date();
         Customer c = findCustomer(order.customerId);
@@ -282,7 +282,7 @@ public class OrderManager {
         if (c == null) return 0;
         double total = 0;
         for (Order o : orders) {
-            if (o.customerId == customerId && !o.status.equals("CANCELLED")) {
+            if (o.customerId == customerId && o.status != OrderStatus.CANCELLED) {
                 total += o.total;
             }
         }

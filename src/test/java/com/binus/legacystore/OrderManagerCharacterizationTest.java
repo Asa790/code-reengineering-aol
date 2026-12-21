@@ -55,7 +55,7 @@ class OrderManagerCharacterizationTest {
         );
 
         assertNotNull(order);
-        assertEquals("PAID", order.status);
+        assertEquals(OrderStatus.PAID, order.status);
         assertEquals(200_000, order.subtotal, 0.001);
         assertEquals(0, order.discount, 0.001);
         assertEquals(15_000, order.shipping, 0.001);
@@ -125,7 +125,7 @@ class OrderManagerCharacterizationTest {
         );
 
         assertNotNull(order);
-        assertEquals("PAID", order.status);
+        assertEquals(OrderStatus.PAID, order.status);
         assertEquals(1, order.items.size());
         assertEquals(availableProduct.productId, order.items.get(0).productId);
         assertEquals(200_000, order.subtotal, 0.001);
@@ -393,7 +393,7 @@ class OrderManagerCharacterizationTest {
         boolean cancelled = orderManager.cancelOrder(order.orderId);
 
         assertTrue(cancelled);
-        assertEquals("CANCELLED", order.status);
+        assertEquals(OrderStatus.CANCELLED, order.status);
         assertEquals(10, availableProduct.stockQuantity);
         assertEquals(0, regularCustomer.totalSpent, 0.001);
     }
@@ -409,7 +409,7 @@ class OrderManagerCharacterizationTest {
         boolean cancelled = orderManager.cancelOrder(order.orderId);
 
         assertFalse(cancelled);
-        assertEquals("SHIPPED", order.status);
+        assertEquals(OrderStatus.SHIPPED, order.status);
         assertEquals(8, availableProduct.stockQuantity);
         assertEquals(order.total, regularCustomer.totalSpent, 0.001);
     }
@@ -431,7 +431,7 @@ class OrderManagerCharacterizationTest {
         boolean shipped = orderManager.shipOrder(order.orderId, "JNE-12345");
 
         assertTrue(shipped);
-        assertEquals("SHIPPED", order.status);
+        assertEquals(OrderStatus.SHIPPED, order.status);
         assertEquals("JNE-12345", order.trackingNumber);
         assertNotNull(order.shippedDate);
     }
@@ -447,7 +447,7 @@ class OrderManagerCharacterizationTest {
         boolean shipped = orderManager.shipOrder(order.orderId, "JNE-99999");
 
         assertFalse(shipped);
-        assertEquals("CANCELLED", order.status);
+        assertEquals(OrderStatus.CANCELLED, order.status);
         assertNull(order.trackingNumber);
     }
 

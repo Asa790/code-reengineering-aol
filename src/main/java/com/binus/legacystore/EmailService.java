@@ -23,9 +23,9 @@ public class EmailService {
         body.append("Thank you for your order!\n\n");
         body.append("Order #: ").append(order.orderId).append("\n");
         body.append("Date: ").append(order.orderDate).append("\n");
-        if (customer.customerType == 3) {
+        if (customer.customerType == CustomerType.VIP) {
             body.append("VIP Customer - Thank you for your loyalty!\n");
-        } else if (customer.customerType == 2) {
+        } else if (customer.customerType == CustomerType.MEMBER) {
             body.append("Member Customer - Enjoy your 5% discount!\n");
         }
         body.append("\nItems:\n");

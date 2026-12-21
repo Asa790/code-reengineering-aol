@@ -20,7 +20,7 @@ public class Order {
 
     public String paymentType;
     public String shippingMethod;
-    public String status;
+    public OrderStatus status;
 
     public boolean isGift;
     public String giftMessage;
@@ -37,6 +37,6 @@ public class Order {
 
     public Order() {
         this.orderDate = new Date();
-        this.status = "PENDING";
+        this.status = OrderStatus.PENDING;
     }
 }

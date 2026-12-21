@@ -4,16 +4,16 @@ public class DiscountCalculator {
 
     public double calculateCustomerDiscount(Customer customer, double subtotal) {
         double discount = 0;
-        if (customer.customerType == 1) {
+        if (customer.customerType == CustomerType.REGULAR) {
             discount = 0;
-        } else if (customer.customerType == 2) {
+        } else if (customer.customerType == CustomerType.MEMBER) {
             discount = subtotal * 0.05;
-        } else if (customer.customerType == 3) {
+        } else if (customer.customerType == CustomerType.VIP) {
             discount = subtotal * 0.10;
             if (subtotal > 1000000) {
                 discount = subtotal * 0.15;
             }
-        } else if (customer.customerType == 4) {
+        } else if (customer.customerType == CustomerType.CORPORATE) {
             discount = subtotal * 0.08;
             if (subtotal > 5000000) {
                 discount = subtotal * 0.12;
@@ -37,12 +37,12 @@ public class DiscountCalculator {
             }
             return 0;
         } else if (couponCode.equals("VIPONLY")) {
-            if (customer.customerType == 3) {
+            if (customer.customerType == CustomerType.VIP) {
                 return subtotal * 0.25;
             }
             return 0;
         } else if (couponCode.equals("CORPORATE5")) {
-            if (customer.customerType == 4) {
+            if (customer.customerType == CustomerType.CORPORATE) {
                 return subtotal * 0.05;
             }
             return 0;

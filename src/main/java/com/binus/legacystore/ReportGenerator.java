@@ -18,7 +18,7 @@ public class ReportGenerator {
         int orderCount = 0;
 
         for (Order o : orders) {
-            if (!o.status.equals("CANCELLED")) {
+            if (o.status != OrderStatus.CANCELLED) {
                 totalSales += o.total;
                 totalDiscount += o.discount;
                 totalTax += o.tax;
@@ -68,10 +68,10 @@ public class ReportGenerator {
 
         for (Customer c : customers) {
             if (c.isActive) activeCustomers++;
-            if (c.customerType == 1) regularCount++;
-            else if (c.customerType == 2) memberCount++;
-            else if (c.customerType == 3) vipCount++;
-            else if (c.customerType == 4) corporateCount++;
+            if (c.customerType == CustomerType.REGULAR) regularCount++;
+            else if (c.customerType == CustomerType.MEMBER) memberCount++;
+            else if (c.customerType == CustomerType.VIP) vipCount++;
+            else if (c.customerType == CustomerType.CORPORATE) corporateCount++;
         }
 
         sb.append("Total Customers: ").append(totalCustomers).append("\n");
