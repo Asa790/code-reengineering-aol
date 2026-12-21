@@ -10,10 +10,7 @@ public class Customer {
     public String email;
     public String phoneNumber;
 
-    public String street;
-    public String city;
-    public String postalCode;
-    public String country;
+    private Address address = new Address();
 
     public CustomerType customerType;
 
@@ -43,6 +40,14 @@ public class Customer {
 
     public Customer(int id, String name, String email, int customerTypeCode) {
         this(id, name, email, CustomerType.fromCode(customerTypeCode));
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = (address != null) ? address : new Address();
     }
 
     public String getCustomerTypeLabel() {

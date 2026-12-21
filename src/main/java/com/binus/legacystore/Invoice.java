@@ -24,9 +24,9 @@ public class Invoice {
         sb.append("  ").append(customer.phoneNumber).append("\n");
         sb.append("\n");
         sb.append("Shipping Address:\n");
-        sb.append("  ").append(customer.street).append("\n");
-        sb.append("  ").append(customer.city).append(", ").append(customer.postalCode).append("\n");
-        sb.append("  ").append(customer.country).append("\n");
+        sb.append("  ").append(customer.getAddress().getStreet()).append("\n");
+        sb.append("  ").append(customer.getAddress().getCity()).append(", ").append(customer.getAddress().getPostalCode()).append("\n");
+        sb.append("  ").append(customer.getAddress().getCountry()).append("\n");
         sb.append("----------------------------------------------------\n");
 
         if (customer.customerType == CustomerType.VIP) {
