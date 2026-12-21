@@ -11,10 +11,10 @@ public class OrderManager {
     public List<Customer> customers = new ArrayList<>();
     public List<Product> products = new ArrayList<>();
 
-    private int nextOrderId = 1001;
+    int nextOrderId = 1001;
 
-    private EmailService emailService = new EmailService();
-    private Logger logger = new Logger("[ORDER]");
+    EmailService emailService = new EmailService();
+    Logger logger = new Logger("[ORDER]");
 
     public OrderManager() {
     }
@@ -28,7 +28,7 @@ public class OrderManager {
         }
     }
 
-    private Customer findActiveCustomer(int customerId) {
+    Customer findActiveCustomer(int customerId) {
         Customer customer = findCustomer(customerId);
         if (customer == null) {
             logger.log("ERROR: Customer not found: " + customerId);
@@ -41,7 +41,7 @@ public class OrderManager {
         return customer;
     }
 
-    private ItemSummary addValidItemsToOrder(Order order, Map<Integer, Integer> productQuantities) {
+    ItemSummary addValidItemsToOrder(Order order, Map<Integer, Integer> productQuantities) {
         double subtotal = 0;
         double totalWeight = 0;
 
@@ -82,7 +82,7 @@ public class OrderManager {
 
     }
 
-     private static class ItemSummary {
+        public static class ItemSummary {
         final double subtotal;
         final double totalWeight;
 
@@ -90,7 +90,16 @@ public class OrderManager {
             this.subtotal = subtotal;
             this.totalWeight = totalWeight;
         }
+
+        public double getSubtotal() {
+            return subtotal;
+        }
+
+        public double getTotalWeight() {
+            return totalWeight;
+        }
     }
+
 
        public Order createOrder(int customerId,
                              Map<Integer, Integer> productQuantities,
@@ -202,12 +211,7 @@ public class OrderManager {
             return false;
         }
 
-        for (OrderItem item : order.getItems()) {
-            Product p = findProduct(item.getProductId());
-            if (p != null) {
-                p.stockQuantity += item.getQuantity();
-            }
-        }
+       restoreStock(order);
 
         Customer c = findCustomer(order.getCustomerId());
         if (c != null) {
@@ -260,7 +264,7 @@ public class OrderManager {
         return total;
     }
 
-        private double calculateDiscount(Customer customer, double subtotal, String couponCode) {
+        double calculateDiscount(Customer customer, double subtotal, String couponCode) {
         double discount = 0;
         if (customer.customerType == CustomerType.REGULAR) {
             discount = 0;
@@ -295,7 +299,7 @@ public class OrderManager {
         return discount;
     }
 
-    private double calculateShipping(String shippingMethod, double totalWeight, String couponCode) {
+    double calculateShipping(String shippingMethod, double totalWeight, String couponCode) {
         double shipping = 0;
         if (shippingMethod.equals("REGULAR")) {
             shipping = totalWeight * 5000;
@@ -315,14 +319,14 @@ public class OrderManager {
         return shipping;
     }
 
-    private boolean isKnownPaymentType(String paymentType) {
+    boolean isKnownPaymentType(String paymentType) {
         return "CASH".equals(paymentType)
                 || "CREDIT_CARD".equals(paymentType)
                 || "BANK_TRANSFER".equals(paymentType)
                 || "E_WALLET".equals(paymentType);
     }
 
-    private boolean processPayment(String paymentType, double total) {
+    boolean processPayment(String paymentType, double total) {
         if ("CASH".equals(paymentType)) {
             return true;
         } else if ("CREDIT_CARD".equals(paymentType)) {
@@ -335,7 +339,7 @@ public class OrderManager {
         return false;
     }
 
-    private void restoreStock(Order order) {
+    void restoreStock(Order order) {
         for (OrderItem item : order.getItems()) {
             Product p = findProduct(item.getProductId());
             if (p != null) {
