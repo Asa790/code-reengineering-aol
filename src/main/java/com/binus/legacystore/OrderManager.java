@@ -41,8 +41,8 @@ public class OrderManager {
         }
 
         Order order = new Order();
-        order.orderId = nextOrderId++;
-        order.customerId = customerId;
+        order.setOrderId(nextOrderId++);
+        order.setCustomerId(customerId);
 
         double subtotal = 0;
         double totalWeight = 0;
@@ -72,20 +72,20 @@ public class OrderManager {
             }
 
             OrderItem item = new OrderItem();
-            item.productId = productId;
-            item.productName = product.name;
-            item.quantity = quantity;
-            item.unitPrice = product.price;
-            item.subtotal = product.price * quantity;
-            order.items.add(item);
+            item.setProductId(productId);
+            item.setProductName(product.name);
+            item.setQuantity(quantity);
+            item.setUnitPrice(product.price);
+            item.setSubtotal(product.price * quantity);
+            order.addItem(item);
 
-            subtotal += item.subtotal;
+            subtotal += item.getSubtotal();
             totalWeight += product.weight * quantity;
 
             product.stockQuantity -= quantity;
         }
 
-        if (order.items.isEmpty()) {
+        if (order.getItems().isEmpty()) {
             logger.log("ERROR: No valid items in order");
             return null;
         }
@@ -156,10 +156,10 @@ public class OrderManager {
         }
 
         if (!paymentSuccess) {
-            for (OrderItem item : order.items) {
+            for (OrderItem item : order.getItems()) {
                 for (Product p : products) {
-                    if (p.productId == item.productId) {
-                        p.stockQuantity += item.quantity;
+                    if (p.productId == item.getProductId()) {
+                        p.stockQuantity += item.getQuantity();
                         break;
                     }
                 }
@@ -168,26 +168,26 @@ public class OrderManager {
             return null;
         }
 
-        order.subtotal = subtotal;
-        order.discount = discount;
-        order.shipping = shipping;
-        order.tax = tax;
-        order.total = total;
-        order.paymentType = paymentType;
-        order.shippingMethod = shippingMethod;
-        order.couponCode = couponCode;
-        order.status = OrderStatus.PAID;
-        order.isGift = isGift;
-        order.giftMessage = giftMessage;
+        order.setSubtotal(subtotal);
+        order.setDiscount(discount);
+        order.setShipping(shipping);
+        order.setTax(tax);
+        order.setTotal(total);
+        order.setPaymentType(paymentType);
+        order.setShippingMethod(shippingMethod);
+        order.setCouponCode(couponCode);
+        order.setStatus(OrderStatus.PAID);
+        order.setGift(isGift);
+        order.setGiftMessage(giftMessage);
 
         customer.totalSpent += total;
-        customer.orderHistory.add(order.orderId);
+        customer.orderHistory.add(order.getOrderId());
 
         orders.add(order);
 
         emailService.sendOrderConfirmation(customer, order);
 
-        logger.log("Order created: " + order.orderId + " for " + customer.name);
+        logger.log("Order created: " + order.getOrderId() + " for " + customer.name);
         return order;
     }
 
@@ -215,7 +215,7 @@ public class OrderManager {
 
     public Order findOrder(int orderId) {
         for (Order o : orders) {
-            if (o.orderId == orderId) return o;
+            if (o.getOrderId() == orderId) return o;
         }
         return null;
     }
@@ -226,24 +226,24 @@ public class OrderManager {
             logger.log("Order not found: " + orderId);
             return false;
         }
-        if (order.status == OrderStatus.SHIPPED || order.status == OrderStatus.DELIVERED) {
-            logger.log("Cannot cancel order in status: " + order.status);
+        if (order.getStatus() == OrderStatus.SHIPPED || order.getStatus() == OrderStatus.DELIVERED) {
+            logger.log("Cannot cancel order in status: " + order.getStatus());
             return false;
         }
 
-        for (OrderItem item : order.items) {
-            Product p = findProduct(item.productId);
+        for (OrderItem item : order.getItems()) {
+            Product p = findProduct(item.getProductId());
             if (p != null) {
-                p.stockQuantity += item.quantity;
+                p.stockQuantity += item.getQuantity();
             }
         }
 
-        Customer c = findCustomer(order.customerId);
+        Customer c = findCustomer(order.getCustomerId());
         if (c != null) {
-            c.totalSpent -= order.total;
+            c.totalSpent -= order.getTotal();
         }
 
-        order.status = OrderStatus.CANCELLED;
+        order.setStatus(OrderStatus.CANCELLED);
         logger.log("Order cancelled: " + orderId);
         return true;
     }
@@ -251,14 +251,14 @@ public class OrderManager {
     public boolean shipOrder(int orderId, String trackingNumber) {
         Order order = findOrder(orderId);
         if (order == null) return false;
-        if (order.status != OrderStatus.PAID) {
+        if (order.getStatus() != OrderStatus.PAID) {
             logger.log("Order not in PAID status: " + orderId);
             return false;
         }
-        order.status = OrderStatus.SHIPPED;
-        order.trackingNumber = trackingNumber;
-        order.shippedDate = new java.util.Date();
-        Customer c = findCustomer(order.customerId);
+        order.setStatus(OrderStatus.SHIPPED);
+        order.setTrackingNumber(trackingNumber);
+        order.setShippedDate(new java.util.Date());
+        Customer c = findCustomer(order.getCustomerId());
         if (c != null) {
             emailService.sendShipmentNotification(c, order);
         }
@@ -282,8 +282,8 @@ public class OrderManager {
         if (c == null) return 0;
         double total = 0;
         for (Order o : orders) {
-            if (o.customerId == customerId && o.status != OrderStatus.CANCELLED) {
-                total += o.total;
+            if (o.getCustomerId() == customerId && o.getStatus() != OrderStatus.CANCELLED) {
+                total += o.getTotal();
             }
         }
         return total;

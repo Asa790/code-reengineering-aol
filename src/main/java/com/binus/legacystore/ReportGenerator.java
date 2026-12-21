@@ -18,11 +18,11 @@ public class ReportGenerator {
         int orderCount = 0;
 
         for (Order o : orders) {
-            if (o.status != OrderStatus.CANCELLED) {
-                totalSales += o.total;
-                totalDiscount += o.discount;
-                totalTax += o.tax;
-                totalShipping += o.shipping;
+            if (o.getStatus() != OrderStatus.CANCELLED) {
+                totalSales += o.getTotal();
+                totalDiscount += o.getDiscount();
+                totalTax += o.getTax();
+                totalShipping += o.getShipping();
                 orderCount++;
             }
         }
@@ -43,9 +43,9 @@ public class ReportGenerator {
         sb.append("Order Details:\n");
         sb.append("----------------------------------------------------\n");
         for (Order o : orders) {
-            sb.append("Order #").append(o.orderId);
-            sb.append(" - ").append(o.status);
-            sb.append(" - Rp ").append(o.total);
+            sb.append("Order #").append(o.getOrderId());
+            sb.append(" - ").append(o.getStatus());
+            sb.append(" - Rp ").append(o.getTotal());
             sb.append("\n");
         }
         sb.append("====================================================\n");

@@ -55,16 +55,16 @@ class OrderManagerCharacterizationTest {
         );
 
         assertNotNull(order);
-        assertEquals(OrderStatus.PAID, order.status);
-        assertEquals(200_000, order.subtotal, 0.001);
-        assertEquals(0, order.discount, 0.001);
-        assertEquals(15_000, order.shipping, 0.001);
-        assertEquals(22_000, order.tax, 0.001);
-        assertEquals(237_000, order.total, 0.001);
+        assertEquals(OrderStatus.PAID, order.getStatus());
+        assertEquals(200_000, order.getSubtotal(), 0.001);
+        assertEquals(0, order.getDiscount(), 0.001);
+        assertEquals(15_000, order.getShipping(), 0.001);
+        assertEquals(22_000, order.getTax(), 0.001);
+        assertEquals(237_000, order.getTotal(), 0.001);
         assertEquals(8, availableProduct.stockQuantity);
-        assertTrue(regularCustomer.orderHistory.contains(order.orderId));
+        assertTrue(regularCustomer.orderHistory.contains(order.getOrderId()));
         assertEquals(1, orderManager.getAllOrders().size());
-        assertEquals(order.total, regularCustomer.totalSpent, 0.001);
+        assertEquals(order.getTotal(), regularCustomer.totalSpent, 0.001);
     }
 
     @Test
@@ -125,14 +125,14 @@ class OrderManagerCharacterizationTest {
         );
 
         assertNotNull(order);
-        assertEquals(OrderStatus.PAID, order.status);
-        assertEquals(1, order.items.size());
-        assertEquals(availableProduct.productId, order.items.get(0).productId);
-        assertEquals(200_000, order.subtotal, 0.001);
+        assertEquals(OrderStatus.PAID, order.getStatus());
+        assertEquals(1, order.getItems().size());
+        assertEquals(availableProduct.productId, order.getItems().get(0).getProductId());
+        assertEquals(200_000, order.getSubtotal(), 0.001);
         assertEquals(8, availableProduct.stockQuantity);
         assertEquals(10, unavailableProduct.stockQuantity);
         assertEquals(2, lowStockProduct.stockQuantity);
-        assertTrue(regularCustomer.orderHistory.contains(order.orderId));
+        assertTrue(regularCustomer.orderHistory.contains(order.getOrderId()));
     }
 
     @Test
@@ -178,42 +178,42 @@ class OrderManagerCharacterizationTest {
                 regularCustomer.id, Map.of(millionProduct.productId, 1),
                 "CASH", "PICKUP", null, false, null);
         assertNotNull(regularOrder);
-        assertEquals(0, regularOrder.discount, 0.001);
+        assertEquals(0, regularOrder.getDiscount(), 0.001);
 
         // MEMBER: 5%
         Order memberOrder = orderManager.createOrder(
                 member.id, Map.of(millionProduct.productId, 1),
                 "CASH", "PICKUP", null, false, null);
         assertNotNull(memberOrder);
-        assertEquals(50_000, memberOrder.discount, 0.001);
+        assertEquals(50_000, memberOrder.getDiscount(), 0.001);
 
         // VIP subtotal <= 1_000_000: 10%
         Order vipStandardOrder = orderManager.createOrder(
                 vip.id, Map.of(millionProduct.productId, 1),
                 "CASH", "PICKUP", null, false, null);
         assertNotNull(vipStandardOrder);
-        assertEquals(100_000, vipStandardOrder.discount, 0.001);
+        assertEquals(100_000, vipStandardOrder.getDiscount(), 0.001);
 
         // VIP subtotal > 1_000_000: 15%
         Order vipHighOrder = orderManager.createOrder(
                 vip.id, Map.of(millionProduct.productId, 2),
                 "CASH", "PICKUP", null, false, null);
         assertNotNull(vipHighOrder);
-        assertEquals(300_000, vipHighOrder.discount, 0.001);
+        assertEquals(300_000, vipHighOrder.getDiscount(), 0.001);
 
         // CORPORATE subtotal <= 5_000_000: 8%
         Order corpStandardOrder = orderManager.createOrder(
                 corporate.id, Map.of(millionProduct.productId, 5),
                 "CASH", "PICKUP", null, false, null);
         assertNotNull(corpStandardOrder);
-        assertEquals(400_000, corpStandardOrder.discount, 0.001);
+        assertEquals(400_000, corpStandardOrder.getDiscount(), 0.001);
 
         // CORPORATE subtotal > 5_000_000: 12%
         Order corpHighOrder = orderManager.createOrder(
                 corporate.id, Map.of(millionProduct.productId, 6),
                 "CASH", "PICKUP", null, false, null);
         assertNotNull(corpHighOrder);
-        assertEquals(720_000, corpHighOrder.discount, 0.001);
+        assertEquals(720_000, corpHighOrder.getDiscount(), 0.001);
     }
 
     // --- Kupon ---
@@ -225,10 +225,10 @@ class OrderManagerCharacterizationTest {
                 "CASH", "PICKUP", "DISKON10", false, null);
 
         assertNotNull(order);
-        assertEquals(200_000, order.subtotal, 0.001);
-        assertEquals(20_000, order.discount, 0.001);
-        assertEquals(19_800, order.tax, 0.001);
-        assertEquals(199_800, order.total, 0.001);
+        assertEquals(200_000, order.getSubtotal(), 0.001);
+        assertEquals(20_000, order.getDiscount(), 0.001);
+        assertEquals(19_800, order.getTax(), 0.001);
+        assertEquals(199_800, order.getTotal(), 0.001);
     }
 
     @Test
@@ -238,10 +238,10 @@ class OrderManagerCharacterizationTest {
                 "CASH", "PICKUP", "DISKON20", false, null);
 
         assertNotNull(order);
-        assertEquals(200_000, order.subtotal, 0.001);
-        assertEquals(40_000, order.discount, 0.001);
-        assertEquals(17_600, order.tax, 0.001);
-        assertEquals(177_600, order.total, 0.001);
+        assertEquals(200_000, order.getSubtotal(), 0.001);
+        assertEquals(40_000, order.getDiscount(), 0.001);
+        assertEquals(17_600, order.getTax(), 0.001);
+        assertEquals(177_600, order.getTotal(), 0.001);
     }
 
     @Test
@@ -251,10 +251,10 @@ class OrderManagerCharacterizationTest {
                 "CASH", "OVERNIGHT", "FREESHIP", false, null);
 
         assertNotNull(order);
-        assertEquals(0, order.shipping, 0.001);
-        assertEquals(0, order.discount, 0.001);
-        assertEquals(22_000, order.tax, 0.001);
-        assertEquals(222_000, order.total, 0.001);
+        assertEquals(0, order.getShipping(), 0.001);
+        assertEquals(0, order.getDiscount(), 0.001);
+        assertEquals(22_000, order.getTax(), 0.001);
+        assertEquals(222_000, order.getTotal(), 0.001);
     }
 
     @Test
@@ -273,17 +273,17 @@ class OrderManagerCharacterizationTest {
                 newUser.id, Map.of(availableProduct.productId, 2),
                 "CASH", "PICKUP", "NEWUSER", false, null);
         assertNotNull(newUserOrder);
-        assertEquals(30_000, newUserOrder.discount, 0.001);
-        assertEquals(18_700, newUserOrder.tax, 0.001);
-        assertEquals(188_700, newUserOrder.total, 0.001);
+        assertEquals(30_000, newUserOrder.getDiscount(), 0.001);
+        assertEquals(18_700, newUserOrder.getTax(), 0.001);
+        assertEquals(188_700, newUserOrder.getTotal(), 0.001);
 
         Order oldUserOrder = orderManager.createOrder(
                 oldUser.id, Map.of(availableProduct.productId, 2),
                 "CASH", "PICKUP", "NEWUSER", false, null);
         assertNotNull(oldUserOrder);
-        assertEquals(0, oldUserOrder.discount, 0.001);
-        assertEquals(22_000, oldUserOrder.tax, 0.001);
-        assertEquals(222_000, oldUserOrder.total, 0.001);
+        assertEquals(0, oldUserOrder.getDiscount(), 0.001);
+        assertEquals(22_000, oldUserOrder.getTax(), 0.001);
+        assertEquals(222_000, oldUserOrder.getTotal(), 0.001);
     }
 
     // --- Ongkir & Pajak 11% ---
@@ -298,49 +298,49 @@ class OrderManagerCharacterizationTest {
                 regularCustomer.id, Map.of(heavyProduct.productId, 1),
                 "CASH", "REGULAR", null, false, null);
         assertNotNull(regularShip);
-        assertEquals(20_000, regularShip.shipping, 0.001);
-        assertEquals(110_000, regularShip.tax, 0.001);
-        assertEquals(1_130_000, regularShip.total, 0.001);
+        assertEquals(20_000, regularShip.getShipping(), 0.001);
+        assertEquals(110_000, regularShip.getTax(), 0.001);
+        assertEquals(1_130_000, regularShip.getTotal(), 0.001);
 
         // EXPRESS: 4 kg * 10_000 = 40_000 (> min 25_000)
         Order expressShip = orderManager.createOrder(
                 regularCustomer.id, Map.of(heavyProduct.productId, 1),
                 "CASH", "EXPRESS", null, false, null);
         assertNotNull(expressShip);
-        assertEquals(40_000, expressShip.shipping, 0.001);
-        assertEquals(110_000, expressShip.tax, 0.001);
-        assertEquals(1_150_000, expressShip.total, 0.001);
+        assertEquals(40_000, expressShip.getShipping(), 0.001);
+        assertEquals(110_000, expressShip.getTax(), 0.001);
+        assertEquals(1_150_000, expressShip.getTotal(), 0.001);
 
         // OVERNIGHT: 4 kg * 20_000 = 80_000 (> min 50_000)
         Order overnightShip = orderManager.createOrder(
                 regularCustomer.id, Map.of(heavyProduct.productId, 1),
                 "CASH", "OVERNIGHT", null, false, null);
         assertNotNull(overnightShip);
-        assertEquals(80_000, overnightShip.shipping, 0.001);
-        assertEquals(110_000, overnightShip.tax, 0.001);
-        assertEquals(1_190_000, overnightShip.total, 0.001);
+        assertEquals(80_000, overnightShip.getShipping(), 0.001);
+        assertEquals(110_000, overnightShip.getTax(), 0.001);
+        assertEquals(1_190_000, overnightShip.getTotal(), 0.001);
 
         // PICKUP: 0
         Order pickupShip = orderManager.createOrder(
                 regularCustomer.id, Map.of(heavyProduct.productId, 1),
                 "CASH", "PICKUP", null, false, null);
         assertNotNull(pickupShip);
-        assertEquals(0, pickupShip.shipping, 0.001);
-        assertEquals(110_000, pickupShip.tax, 0.001);
-        assertEquals(1_110_000, pickupShip.total, 0.001);
+        assertEquals(0, pickupShip.getShipping(), 0.001);
+        assertEquals(110_000, pickupShip.getTax(), 0.001);
+        assertEquals(1_110_000, pickupShip.getTotal(), 0.001);
 
         // Minimum shipping thresholds (weight 1.0 kg)
         Order expressMin = orderManager.createOrder(
                 regularCustomer.id, Map.of(availableProduct.productId, 1),
                 "CASH", "EXPRESS", null, false, null);
         assertNotNull(expressMin);
-        assertEquals(25_000, expressMin.shipping, 0.001);
+        assertEquals(25_000, expressMin.getShipping(), 0.001);
 
         Order overnightMin = orderManager.createOrder(
                 regularCustomer.id, Map.of(availableProduct.productId, 1),
                 "CASH", "OVERNIGHT", null, false, null);
         assertNotNull(overnightMin);
-        assertEquals(50_000, overnightMin.shipping, 0.001);
+        assertEquals(50_000, overnightMin.getShipping(), 0.001);
     }
 
     // --- Pembayaran gagal & rollback stok ---
@@ -390,10 +390,10 @@ class OrderManagerCharacterizationTest {
         assertEquals(8, availableProduct.stockQuantity);
         assertTrue(regularCustomer.totalSpent > 0);
 
-        boolean cancelled = orderManager.cancelOrder(order.orderId);
+        boolean cancelled = orderManager.cancelOrder(order.getOrderId());
 
         assertTrue(cancelled);
-        assertEquals(OrderStatus.CANCELLED, order.status);
+        assertEquals(OrderStatus.CANCELLED, order.getStatus());
         assertEquals(10, availableProduct.stockQuantity);
         assertEquals(0, regularCustomer.totalSpent, 0.001);
     }
@@ -404,14 +404,14 @@ class OrderManagerCharacterizationTest {
                 regularCustomer.id, Map.of(availableProduct.productId, 2),
                 "CASH", "REGULAR", null, false, null);
         assertNotNull(order);
-        assertTrue(orderManager.shipOrder(order.orderId, "TRK-001"));
+        assertTrue(orderManager.shipOrder(order.getOrderId(), "TRK-001"));
 
-        boolean cancelled = orderManager.cancelOrder(order.orderId);
+        boolean cancelled = orderManager.cancelOrder(order.getOrderId());
 
         assertFalse(cancelled);
-        assertEquals(OrderStatus.SHIPPED, order.status);
+        assertEquals(OrderStatus.SHIPPED, order.getStatus());
         assertEquals(8, availableProduct.stockQuantity);
-        assertEquals(order.total, regularCustomer.totalSpent, 0.001);
+        assertEquals(order.getTotal(), regularCustomer.totalSpent, 0.001);
     }
 
     @Test
@@ -428,12 +428,12 @@ class OrderManagerCharacterizationTest {
                 "CASH", "REGULAR", null, false, null);
         assertNotNull(order);
 
-        boolean shipped = orderManager.shipOrder(order.orderId, "JNE-12345");
+        boolean shipped = orderManager.shipOrder(order.getOrderId(), "JNE-12345");
 
         assertTrue(shipped);
-        assertEquals(OrderStatus.SHIPPED, order.status);
-        assertEquals("JNE-12345", order.trackingNumber);
-        assertNotNull(order.shippedDate);
+        assertEquals(OrderStatus.SHIPPED, order.getStatus());
+        assertEquals("JNE-12345", order.getTrackingNumber());
+        assertNotNull(order.getShippedDate());
     }
 
     @Test
@@ -442,13 +442,13 @@ class OrderManagerCharacterizationTest {
                 regularCustomer.id, Map.of(availableProduct.productId, 1),
                 "CASH", "REGULAR", null, false, null);
         assertNotNull(order);
-        assertTrue(orderManager.cancelOrder(order.orderId));
+        assertTrue(orderManager.cancelOrder(order.getOrderId()));
 
-        boolean shipped = orderManager.shipOrder(order.orderId, "JNE-99999");
+        boolean shipped = orderManager.shipOrder(order.getOrderId(), "JNE-99999");
 
         assertFalse(shipped);
-        assertEquals(OrderStatus.CANCELLED, order.status);
-        assertNull(order.trackingNumber);
+        assertEquals(OrderStatus.CANCELLED, order.getStatus());
+        assertNull(order.getTrackingNumber());
     }
 
     @Test

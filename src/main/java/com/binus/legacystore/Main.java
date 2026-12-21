@@ -69,11 +69,11 @@ public class Main {
         }
 
         if (bobOrder != null) {
-            manager.shipOrder(bobOrder.orderId, "JNE12345678");
+            manager.shipOrder(bobOrder.getOrderId(), "JNE12345678");
         }
 
         if (citraOrder != null) {
-            manager.cancelOrder(citraOrder.orderId);
+            manager.cancelOrder(citraOrder.getOrderId());
         }
 
         ReportGenerator rg = new ReportGenerator();

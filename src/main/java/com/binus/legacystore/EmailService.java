@@ -16,39 +16,39 @@ public class EmailService {
     }
 
     public void sendOrderConfirmation(Customer customer, Order order) {
-        String subject = "Order Confirmation #" + order.orderId;
+        String subject = "Order Confirmation #" + order.getOrderId();
 
         StringBuilder body = new StringBuilder();
         body.append("Dear ").append(customer.name).append(",\n\n");
         body.append("Thank you for your order!\n\n");
-        body.append("Order #: ").append(order.orderId).append("\n");
-        body.append("Date: ").append(order.orderDate).append("\n");
+        body.append("Order #: ").append(order.getOrderId()).append("\n");
+        body.append("Date: ").append(order.getOrderDate()).append("\n");
         if (customer.customerType == CustomerType.VIP) {
             body.append("VIP Customer - Thank you for your loyalty!\n");
         } else if (customer.customerType == CustomerType.MEMBER) {
             body.append("Member Customer - Enjoy your 5% discount!\n");
         }
         body.append("\nItems:\n");
-        for (OrderItem item : order.items) {
-            body.append("  - ").append(item.productName);
-            body.append(" x ").append(item.quantity);
-            body.append(" @ Rp ").append(item.unitPrice);
-            body.append(" = Rp ").append(item.subtotal).append("\n");
+        for (OrderItem item : order.getItems()) {
+            body.append("  - ").append(item.getProductName());
+            body.append(" x ").append(item.getQuantity());
+            body.append(" @ Rp ").append(item.getUnitPrice());
+            body.append(" = Rp ").append(item.getSubtotal()).append("\n");
         }
         body.append("\n");
-        body.append("Subtotal: Rp ").append(order.subtotal).append("\n");
-        body.append("Discount: Rp ").append(order.discount).append("\n");
-        body.append("Shipping: Rp ").append(order.shipping).append("\n");
-        body.append("Tax: Rp ").append(order.tax).append("\n");
-        body.append("TOTAL: Rp ").append(order.total).append("\n\n");
-        body.append("Payment Method: ").append(order.paymentType).append("\n");
-        body.append("Shipping Method: ").append(order.shippingMethod).append("\n");
+        body.append("Subtotal: Rp ").append(order.getSubtotal()).append("\n");
+        body.append("Discount: Rp ").append(order.getDiscount()).append("\n");
+        body.append("Shipping: Rp ").append(order.getShipping()).append("\n");
+        body.append("Tax: Rp ").append(order.getTax()).append("\n");
+        body.append("TOTAL: Rp ").append(order.getTotal()).append("\n\n");
+        body.append("Payment Method: ").append(order.getPaymentType()).append("\n");
+        body.append("Shipping Method: ").append(order.getShippingMethod()).append("\n");
         body.append("Shipping To:\n");
         body.append("  ").append(customer.getAddress().getStreet()).append("\n");
         body.append("  ").append(customer.getAddress().getCity()).append(", ").append(customer.getAddress().getPostalCode()).append("\n");
         body.append("  ").append(customer.getAddress().getCountry()).append("\n");
-        if (order.isGift) {
-            body.append("\nGift Message: ").append(order.giftMessage).append("\n");
+        if (order.isGift()) {
+            body.append("\nGift Message: ").append(order.getGiftMessage()).append("\n");
         }
         body.append("\nBest regards,\nLegacy Store Team");
 
@@ -56,13 +56,13 @@ public class EmailService {
     }
 
     public void sendShipmentNotification(Customer customer, Order order) {
-        String subject = "Your Order #" + order.orderId + " Has Shipped";
+        String subject = "Your Order #" + order.getOrderId() + " Has Shipped";
         StringBuilder body = new StringBuilder();
         body.append("Dear ").append(customer.name).append(",\n\n");
         body.append("Your order has shipped!\n\n");
-        body.append("Order #: ").append(order.orderId).append("\n");
-        body.append("Tracking Number: ").append(order.trackingNumber).append("\n");
-        body.append("Shipping Method: ").append(order.shippingMethod).append("\n\n");
+        body.append("Order #: ").append(order.getOrderId()).append("\n");
+        body.append("Tracking Number: ").append(order.getTrackingNumber()).append("\n");
+        body.append("Shipping Method: ").append(order.getShippingMethod()).append("\n\n");
         body.append("Best regards,\nLegacy Store Team");
         sendEmail(customer.email, subject, body.toString());
     }
