@@ -10,12 +10,9 @@ public class Customer {
     public String email;
     public String phoneNumber;
 
-    public String street;
-    public String city;
-    public String postalCode;
-    public String country;
+    private Address address = new Address();
 
-    public int customerType;
+    public CustomerType customerType;
 
     public double totalSpent;
     public int yearJoined;
@@ -32,7 +29,7 @@ public class Customer {
     public Customer() {
     }
 
-    public Customer(int id, String name, String email, int customerType) {
+    public Customer(int id, String name, String email, CustomerType customerType) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -41,11 +38,19 @@ public class Customer {
         this.yearJoined = 2024;
     }
 
+    public Customer(int id, String name, String email, int customerTypeCode) {
+        this(id, name, email, CustomerType.fromCode(customerTypeCode));
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = (address != null) ? address : new Address();
+    }
+
     public String getCustomerTypeLabel() {
-        if (customerType == 1) return "REGULAR";
-        if (customerType == 2) return "MEMBER";
-        if (customerType == 3) return "VIP";
-        if (customerType == 4) return "CORPORATE";
-        return "UNKNOWN";
+        return customerType != null ? customerType.name() : "UNKNOWN";
     }
 }

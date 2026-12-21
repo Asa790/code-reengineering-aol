@@ -18,11 +18,11 @@ public class ReportGenerator {
         int orderCount = 0;
 
         for (Order o : orders) {
-            if (!o.status.equals("CANCELLED")) {
-                totalSales += o.total;
-                totalDiscount += o.discount;
-                totalTax += o.tax;
-                totalShipping += o.shipping;
+            if (o.getStatus() != OrderStatus.CANCELLED) {
+                totalSales += o.getTotal();
+                totalDiscount += o.getDiscount();
+                totalTax += o.getTax();
+                totalShipping += o.getShipping();
                 orderCount++;
             }
         }
@@ -43,9 +43,9 @@ public class ReportGenerator {
         sb.append("Order Details:\n");
         sb.append("----------------------------------------------------\n");
         for (Order o : orders) {
-            sb.append("Order #").append(o.orderId);
-            sb.append(" - ").append(o.status);
-            sb.append(" - Rp ").append(o.total);
+            sb.append("Order #").append(o.getOrderId());
+            sb.append(" - ").append(o.getStatus());
+            sb.append(" - Rp ").append(o.getTotal());
             sb.append("\n");
         }
         sb.append("====================================================\n");
@@ -68,10 +68,10 @@ public class ReportGenerator {
 
         for (Customer c : customers) {
             if (c.isActive) activeCustomers++;
-            if (c.customerType == 1) regularCount++;
-            else if (c.customerType == 2) memberCount++;
-            else if (c.customerType == 3) vipCount++;
-            else if (c.customerType == 4) corporateCount++;
+            if (c.customerType == CustomerType.REGULAR) regularCount++;
+            else if (c.customerType == CustomerType.MEMBER) memberCount++;
+            else if (c.customerType == CustomerType.VIP) vipCount++;
+            else if (c.customerType == CustomerType.CORPORATE) corporateCount++;
         }
 
         sb.append("Total Customers: ").append(totalCustomers).append("\n");

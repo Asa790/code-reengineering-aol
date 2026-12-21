@@ -10,36 +10,24 @@ public class Main {
 
         Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
         alice.phoneNumber = "0812-3456-7890";
-        alice.street = "Jl. Sudirman No. 1";
-        alice.city = "Jakarta";
-        alice.postalCode = "10220";
-        alice.country = "Indonesia";
+        alice.setAddress(new Address("Jl. Sudirman No. 1", "Jakarta", "10220", "Indonesia"));
         manager.addCustomer(alice);
 
         Customer bob = new Customer(2, "Bob Santoso", "bob@example.com", 3);
         bob.phoneNumber = "0813-1111-2222";
-        bob.street = "Jl. Thamrin No. 5";
-        bob.city = "Jakarta";
-        bob.postalCode = "10310";
-        bob.country = "Indonesia";
+        bob.setAddress(new Address("Jl. Thamrin No. 5", "Jakarta", "10310", "Indonesia"));
         manager.addCustomer(bob);
 
         Customer corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", 4);
         corp.phoneNumber = "021-555-0000";
-        corp.street = "Jl. HR Rasuna Said Kav. 22";
-        corp.city = "Jakarta";
-        corp.postalCode = "12950";
-        corp.country = "Indonesia";
+        corp.setAddress(new Address("Jl. HR Rasuna Said Kav. 22", "Jakarta", "12950", "Indonesia"));
         corp.taxId = "01.234.567.8-901.000";
         corp.contactPerson = "Pak Budi";
         manager.addCustomer(corp);
 
         Customer reguler = new Customer(4, "Citra Dewi", "citra@example.com", 1);
         reguler.phoneNumber = "0856-7777-8888";
-        reguler.street = "Jl. Margonda Raya No. 100";
-        reguler.city = "Depok";
-        reguler.postalCode = "16424";
-        reguler.country = "Indonesia";
+        reguler.setAddress(new Address("Jl. Margonda Raya No. 100", "Depok", "16424", "Indonesia"));
         manager.addCustomer(reguler);
 
         manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
@@ -81,11 +69,11 @@ public class Main {
         }
 
         if (bobOrder != null) {
-            manager.shipOrder(bobOrder.orderId, "JNE12345678");
+            manager.shipOrder(bobOrder.getOrderId(), "JNE12345678");
         }
 
         if (citraOrder != null) {
-            manager.cancelOrder(citraOrder.orderId);
+            manager.cancelOrder(citraOrder.getOrderId());
         }
 
         ReportGenerator rg = new ReportGenerator();

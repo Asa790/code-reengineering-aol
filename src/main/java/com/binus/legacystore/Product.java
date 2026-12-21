@@ -9,7 +9,7 @@ public class Product {
     public double price;
     public double weight;
 
-    public int categoryCode;
+    public ProductCategory category;
     public int stockQuantity;
 
     public String supplierName;
@@ -27,31 +27,35 @@ public class Product {
     public Product() {
     }
 
-    public Product(int id, String name, double price, int categoryCode) {
+    public Product(int id, String name, double price, ProductCategory category) {
         this.productId = id;
         this.name = name;
         this.price = price;
-        this.categoryCode = categoryCode;
+        this.category = category;
         this.isAvailable = true;
         this.stockQuantity = 100;
         this.weight = 1.0;
     }
 
-    public Product(int id, String name, double price, int categoryCode, double weight, int stock) {
+    public Product(int id, String name, double price, int categoryCode) {
+        this(id, name, price, ProductCategory.fromCode(categoryCode));
+    }
+
+    public Product(int id, String name, double price, ProductCategory category, double weight, int stock) {
         this.productId = id;
         this.name = name;
         this.price = price;
-        this.categoryCode = categoryCode;
+        this.category = category;
         this.weight = weight;
         this.stockQuantity = stock;
         this.isAvailable = true;
     }
 
+    public Product(int id, String name, double price, int categoryCode, double weight, int stock) {
+        this(id, name, price, ProductCategory.fromCode(categoryCode), weight, stock);
+    }
+
     public String getCategoryLabel() {
-        if (categoryCode == 1) return "Electronics";
-        if (categoryCode == 2) return "Books";
-        if (categoryCode == 3) return "Clothing";
-        if (categoryCode == 4) return "Food";
-        return "Other";
+        return category != null ? category.getLabel() : ProductCategory.OTHER.getLabel();
     }
 }
