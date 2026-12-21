@@ -378,4 +378,81 @@ class OrderManagerCharacterizationTest {
         assertEquals(0, regularCustomer.totalSpent, 0.001);
         assertTrue(orderManager.getAllOrders().isEmpty());
     }
+
+    // --- cancelOrder ---
+
+    @Test
+    void cancelOrder_paidOrder_succeedsAndRestoresStockAndTotalSpent() {
+        Order order = orderManager.createOrder(
+                regularCustomer.id, Map.of(availableProduct.productId, 2),
+                "CASH", "REGULAR", null, false, null);
+        assertNotNull(order);
+        assertEquals(8, availableProduct.stockQuantity);
+        assertTrue(regularCustomer.totalSpent > 0);
+
+        boolean cancelled = orderManager.cancelOrder(order.orderId);
+
+        assertTrue(cancelled);
+        assertEquals("CANCELLED", order.status);
+        assertEquals(10, availableProduct.stockQuantity);
+        assertEquals(0, regularCustomer.totalSpent, 0.001);
+    }
+
+    @Test
+    void cancelOrder_shippedOrder_returnsFalseAndKeepsState() {
+        Order order = orderManager.createOrder(
+                regularCustomer.id, Map.of(availableProduct.productId, 2),
+                "CASH", "REGULAR", null, false, null);
+        assertNotNull(order);
+        assertTrue(orderManager.shipOrder(order.orderId, "TRK-001"));
+
+        boolean cancelled = orderManager.cancelOrder(order.orderId);
+
+        assertFalse(cancelled);
+        assertEquals("SHIPPED", order.status);
+        assertEquals(8, availableProduct.stockQuantity);
+        assertEquals(order.total, regularCustomer.totalSpent, 0.001);
+    }
+
+    @Test
+    void cancelOrder_orderNotFound_returnsFalse() {
+        assertFalse(orderManager.cancelOrder(9999));
+    }
+
+    // --- shipOrder ---
+
+    @Test
+    void shipOrder_paidOrder_succeedsAndStoresTrackingNumber() {
+        Order order = orderManager.createOrder(
+                regularCustomer.id, Map.of(availableProduct.productId, 1),
+                "CASH", "REGULAR", null, false, null);
+        assertNotNull(order);
+
+        boolean shipped = orderManager.shipOrder(order.orderId, "JNE-12345");
+
+        assertTrue(shipped);
+        assertEquals("SHIPPED", order.status);
+        assertEquals("JNE-12345", order.trackingNumber);
+        assertNotNull(order.shippedDate);
+    }
+
+    @Test
+    void shipOrder_nonPaidOrder_returnsFalse() {
+        Order order = orderManager.createOrder(
+                regularCustomer.id, Map.of(availableProduct.productId, 1),
+                "CASH", "REGULAR", null, false, null);
+        assertNotNull(order);
+        assertTrue(orderManager.cancelOrder(order.orderId));
+
+        boolean shipped = orderManager.shipOrder(order.orderId, "JNE-99999");
+
+        assertFalse(shipped);
+        assertEquals("CANCELLED", order.status);
+        assertNull(order.trackingNumber);
+    }
+
+    @Test
+    void shipOrder_orderNotFound_returnsFalse() {
+        assertFalse(orderManager.shipOrder(9999, "JNE-00000"));
+    }
 }
